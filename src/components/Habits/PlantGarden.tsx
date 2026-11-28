@@ -51,9 +51,10 @@ export const PlantGarden: React.FC = () => {
   const [friendMessage, setFriendMessage] = useState('');
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const activeSpecies =
-    (plantSpecies && plantSpecies.find((s) => s.id === plantState?.currentSpeciesId)) ||
-    (plantSpecies && plantSpecies[0]) || {
+  const activeSpecies = (() => {
+    const found = plantSpecies && plantSpecies.find((s) => s.id === plantState?.currentSpeciesId);
+    if (found) return found;
+    return (plantSpecies && plantSpecies[0]) || {
       id: 'lotus-plant',
       name: '清淨妙音白蓮花',
       subtitle: '初發善心 · 皎潔無染',
@@ -63,6 +64,7 @@ export const PlantGarden: React.FC = () => {
       requiredPoints: 0,
       isUnlocked: true,
     };
+  })();
 
   const maxStreak = habits ? Math.max(...habits.map((h) => h.streak), 0) : 0;
 
@@ -104,7 +106,7 @@ export const PlantGarden: React.FC = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-5 md:p-6 shadow-sm transition-colors">
+    <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-5 md:p-6 shadow-sm transition-colors w-full min-w-0 overflow-hidden">
       {/* Header with Segmented Switch */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-100 dark:border-stone-800">
         <div>
@@ -175,9 +177,9 @@ export const PlantGarden: React.FC = () => {
 
       {activeTabSub === 'current' && (
         /* Main Plant Showcase */
-        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full min-w-0">
           {/* Left Plant Card Artwork */}
-          <div className="lg:col-span-5 flex flex-col items-center">
+          <div className="lg:col-span-5 flex flex-col items-center w-full min-w-0">
             <div className="relative w-full max-w-[290px] aspect-square rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-950 shadow-sm group">
               <img
                 src={activeSpecies.imagePath}
@@ -220,9 +222,9 @@ export const PlantGarden: React.FC = () => {
           </div>
 
           {/* Right Plant Growth Dashboard */}
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-4 w-full min-w-0">
             {/* Stage Stepper */}
-            <div>
+            <div className="w-full min-w-0">
               <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 mb-2">
                 <span className="font-medium text-stone-700 dark:text-stone-300">
                   三好四給 · 善念昇華階梯
@@ -233,7 +235,7 @@ export const PlantGarden: React.FC = () => {
               </div>
 
               {/* Step dots */}
-              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2 w-full min-w-0">
                 {stagesList.map((stKey, idx) => {
                   const isDone = idx < currentStageIndex;
                   const isCurrent = idx === currentStageIndex;
@@ -241,7 +243,7 @@ export const PlantGarden: React.FC = () => {
                   return (
                     <div
                       key={stKey}
-                      className={`flex flex-col items-center p-2 rounded-xl border text-center transition-all ${
+                      className={`flex flex-col items-center p-2 rounded-xl border text-center transition-all min-w-0 ${
                         isCurrent
                           ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 shadow-xs'
                           : isDone
@@ -259,7 +261,7 @@ export const PlantGarden: React.FC = () => {
               </div>
 
               {/* Progress bar */}
-              <div className="mt-3">
+              <div className="mt-3 w-full min-w-0">
                 <div className="flex justify-between text-xs text-stone-600 dark:text-stone-400 mb-1.5">
                   <span>距下一階演化</span>
                   <span className="font-semibold tabular-nums">{plantState.stageProgress}%</span>
@@ -274,7 +276,7 @@ export const PlantGarden: React.FC = () => {
             </div>
 
             {/* Daily Nourishment Controls */}
-            <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800">
+            <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 w-full min-w-0">
               <div className="flex items-center justify-between mb-2.5">
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-amber-500" />
@@ -285,31 +287,31 @@ export const PlantGarden: React.FC = () => {
                 <span className="text-[11px] text-stone-400">日常心靈儀式</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0">
                 <button
                   onClick={waterPlant}
                   disabled={plantState.wateredToday}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all truncate min-w-0 ${
                     plantState.wateredToday
                       ? 'border-sky-200 dark:border-sky-900/50 bg-sky-50 dark:bg-sky-950/30 text-sky-600 dark:text-sky-400 cursor-default'
                       : 'border-sky-300 dark:border-sky-800 bg-white dark:bg-stone-700 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/50 shadow-xs active:scale-[0.98]'
                   }`}
                 >
-                  <Droplets className="w-4 h-4 text-sky-500" />
-                  <span>{plantState.wateredToday ? '今日已甘霖澆灌 ✓' : '澆灌甘露 (+10點)'}</span>
+                  <Droplets className="w-4 h-4 text-sky-500 shrink-0" />
+                  <span className="truncate">{plantState.wateredToday ? '今日已甘霖澆灌 ✓' : '澆灌甘露 (+10點)'}</span>
                 </button>
 
                 <button
                   onClick={baskSunlight}
                   disabled={plantState.sunlightToday}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all truncate min-w-0 ${
                     plantState.sunlightToday
                       ? 'border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 cursor-default'
                       : 'border-amber-300 dark:border-amber-800 bg-white dark:bg-stone-700 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 shadow-xs active:scale-[0.98]'
                   }`}
                 >
-                  <Sun className="w-4 h-4 text-amber-500" />
-                  <span>{plantState.sunlightToday ? '今日已沐浴陽光 ✓' : '沐浴暖陽 (+10點)'}</span>
+                  <Sun className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span className="truncate">{plantState.sunlightToday ? '今日已沐浴陽光 ✓' : '沐浴暖陽 (+10點)'}</span>
                 </button>
               </div>
             </div>

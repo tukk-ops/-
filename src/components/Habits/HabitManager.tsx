@@ -148,7 +148,7 @@ export const HabitManager: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full min-w-0 overflow-hidden">
       {/* Top Growth Botanical Garden with Altruism Loop */}
       <PlantGarden />
 

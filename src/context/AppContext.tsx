@@ -112,11 +112,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_species`);
       if (saved) {
         const parsed: PlantSpecies[] = JSON.parse(saved);
-        // 如果舊快取包含已廢棄的草木 id，自動捨棄舊快取採用新花朵清單
-        if (parsed.some((p) => p.id === 'sprout-plant' || p.id === 'cherry-plant' || p.id === 'bodhi-plant')) {
+        // 如果舊快取包含已廢棄的草木 id，或圖片路徑不是目前的 public 路徑，自動同步為最新花朵清單
+        if (
+          parsed.some(
+            (p) =>
+              p.id === 'sprout-plant' ||
+              p.id === 'cherry-plant' ||
+              p.id === 'bodhi-plant' ||
+              !p.imagePath ||
+              p.imagePath.includes('src/assets') ||
+              p.imagePath.includes('assets/plant_')
+          )
+        ) {
           return INITIAL_PLANT_SPECIES;
         }
-        return parsed;
+        // 同步最新的 imagePath 避免舊 BASE_URL
+        return parsed.map((p) => {
+          const matched = INITIAL_PLANT_SPECIES.find((init) => init.id === p.id);
+          return matched ? { ...p, imagePath: matched.imagePath } : p;
+        });
       }
       return INITIAL_PLANT_SPECIES;
     } catch {

@@ -37,7 +37,7 @@ const MainContent: React.FC = () => {
       )}
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 md:pb-12">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 md:pb-12 min-w-0 overflow-x-hidden">
         {activeTab === 'habits' && <HabitManager />}
         {activeTab === 'quests' && <DailyQuests />}
         {activeTab === 'analytics' && <GrowthAnalytics />}

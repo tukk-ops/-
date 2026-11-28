@@ -9,12 +9,14 @@ import {
   FriendshipWaterRecord,
 } from '../types';
 
-import imgLotus from '../assets/images/plant_lotus.jpg';
-import imgSunflower from '../assets/images/plant_sunflower_1794044864332.jpg';
-import imgLily from '../assets/images/plant_lily.jpg';
-import imgGoldenLotus from '../assets/images/plant_golden_lotus.jpg';
+export const BASE_URL = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 
-export { imgLotus, imgSunflower, imgLily, imgGoldenLotus };
+export const imgLotus = `${BASE_URL}images/plant_lotus.jpg`;
+export const imgSunflower = `${BASE_URL}images/plant_sunflower_1794044864332.jpg`;
+export const imgLily = `${BASE_URL}images/plant_lily.jpg`;
+export const imgGoldenLotus = `${BASE_URL}images/plant_golden_lotus.jpg`;
+
+export { imgLotus as defaultLotus };
 
 // Helper to get formatted dates relative to today
 export const getRelativeDate = (offsetDays: number): string => {
