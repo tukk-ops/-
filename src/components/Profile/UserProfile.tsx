@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { imgSprout, imgSunflower, imgCherry, imgBodhi } from '../../data/initialData';
+import { imgLotus, imgSunflower, imgLily, imgGoldenLotus } from '../../data/initialData';
 import {
   User,
   Moon,
@@ -41,10 +41,10 @@ export const UserProfileView: React.FC = () => {
   const [copiedCode, setCopiedCode] = useState(false);
 
   const avatarPresets = [
-    { id: 'plant-sprout', label: '初芽行者', img: imgSprout },
-    { id: 'plant-sunflower', label: '暖陽使者', img: imgSunflower },
-    { id: 'plant-cherry', label: '落櫻居士', img: imgCherry },
-    { id: 'plant-bodhi', label: '菩提覺者', img: imgBodhi },
+    { id: 'plant-lotus', label: '清淨妙音白蓮', img: imgLotus },
+    { id: 'plant-sunflower', label: '向光而行暖陽花', img: imgSunflower },
+    { id: 'plant-lily', label: '高雅祥和清芬百合', img: imgLily },
+    { id: 'plant-golden-lotus', label: '慈悲圓滿金色福蓮', img: imgGoldenLotus },
   ];
 
   const totalCompletions = habits.reduce((acc, h) => acc + h.completedDates.length, 0);

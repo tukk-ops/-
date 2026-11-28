@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { imgSprout } from '../../data/initialData';
+import { imgLotus, imgSunflower, imgLily, imgGoldenLotus } from '../../data/initialData';
 import {
   Droplets,
   Sun,
@@ -54,11 +54,11 @@ export const PlantGarden: React.FC = () => {
   const activeSpecies =
     (plantSpecies && plantSpecies.find((s) => s.id === plantState?.currentSpeciesId)) ||
     (plantSpecies && plantSpecies[0]) || {
-      id: 'sprout-plant',
-      name: '翠意萌芽草',
-      subtitle: '初發之心 · 柔韌常伴',
-      description: '破土而出的兩瓣嫩葉，象徵生命最初對光的渴望。',
-      imagePath: imgSprout,
+      id: 'lotus-plant',
+      name: '清淨妙音白蓮花',
+      subtitle: '初發善心 · 皎潔無染',
+      description: '亭亭玉立於清泉之上，象徵初發的三好善念出離紛擾，皎潔無瑕。',
+      imagePath: imgLotus,
       requiredStreak: 0,
       requiredPoints: 0,
       isUnlocked: true,
@@ -66,21 +66,20 @@ export const PlantGarden: React.FC = () => {
 
   const maxStreak = habits ? Math.max(...habits.map((h) => h.streak), 0) : 0;
 
-  // Stage display metadata
+  // Stage display metadata (捨棄參天大樹，四階圓滿)
   const stagesMap = {
-    seed: { name: '種子期', label: '深植沃土', icon: '🌱', nextAt: 100 },
+    seed: { name: '種子期', label: '深植善種', icon: '🌱', nextAt: 100 },
     sprout: { name: '發芽期', label: '破土迎光', icon: '🌿', nextAt: 250 },
-    sapling: { name: '幼苗期', label: '舒展新枝', icon: '🪴', nextAt: 450 },
-    blooming: { name: '開花期', label: '繁茂綻放', icon: '🌸', nextAt: 750 },
-    tree: { name: '參天大樹', label: '庇蔭長青', icon: '🌳', nextAt: 1200 },
+    sapling: { name: '含苞期', label: '花苞初綻', icon: '🌷', nextAt: 450 },
+    blooming: { name: '盛開期', label: '繁茂圓滿', icon: '🌸', nextAt: 450 },
   };
 
   const currentStageMeta = (plantState?.currentStage && stagesMap[plantState.currentStage]) || stagesMap.blooming;
-  const stagesList: Array<keyof typeof stagesMap> = ['seed', 'sprout', 'sapling', 'blooming', 'tree'];
+  const stagesList: Array<keyof typeof stagesMap> = ['seed', 'sprout', 'sapling', 'blooming'];
   const currentStageIndex = Math.max(0, stagesList.indexOf((plantState?.currentStage as any) || 'blooming'));
 
   // Is plant mature enough for altruism loop?
-  const isMature = plantState.currentStage === 'blooming' || plantState.currentStage === 'tree' || plantState.growthPoints >= 250;
+  const isMature = plantState.currentStage === 'blooming' || plantState.growthPoints >= 450;
 
   const handleCopyFriendCode = () => {
     navigator.clipboard.writeText(userProfile.friendCode);
@@ -234,7 +233,7 @@ export const PlantGarden: React.FC = () => {
               </div>
 
               {/* Step dots */}
-              <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                 {stagesList.map((stKey, idx) => {
                   const isDone = idx < currentStageIndex;
                   const isCurrent = idx === currentStageIndex;
@@ -728,7 +727,7 @@ export const PlantGarden: React.FC = () => {
               <p>• <strong>三好四給打卡：</strong>每項打卡獲得 +15 點成長點數。</p>
               <p>• <strong>隨機任務圖文實踐：</strong>每次獲取 +50 點成長點數。</p>
               <p>• <strong>四給互澆善念：</strong>輸入朋友代碼互澆，雙方植物獲得滋養，自身獲得 +20 點！</p>
-              <p>• <strong>利他迴圈：</strong>當植物成熟為開花或大樹時，可將能量奉獻至公共善念林，轉化為實質的社會公益印記！</p>
+              <p>• <strong>利他迴圈：</strong>當花朵四階修持盛開圓滿時，可將能量奉獻至公共善念林，轉化為實質的社會公益印記！</p>
             </div>
             <button
               onClick={() => setShowStageInfo(false)}

@@ -60,7 +60,7 @@ export interface PlantSpecies {
 export interface UserPlantState {
   currentSpeciesId: string;
   growthPoints: number; // Overall experience points
-  currentStage: 'seed' | 'sprout' | 'sapling' | 'blooming' | 'tree';
+  currentStage: 'seed' | 'sprout' | 'sapling' | 'blooming';
   stageProgress: number; // 0 to 100% within current stage
   wateredToday: boolean;
   sunlightToday: boolean;

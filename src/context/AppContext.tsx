@@ -124,7 +124,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return {
           ...INITIAL_PLANT_STATE,
           ...parsed,
-          currentStage: parsed.currentStage || 'blooming',
+          currentStage: parsed.currentStage || 'sprout',
         };
       }
       return INITIAL_PLANT_STATE;
@@ -235,14 +235,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       newStage = 'sapling';
       stageProgress = Math.round(((newPoints - 250) / 200) * 100);
       level = 3;
-    } else if (newPoints < 750) {
-      newStage = 'blooming';
-      stageProgress = Math.round(((newPoints - 450) / 300) * 100);
-      level = 4;
     } else {
-      newStage = 'tree';
-      stageProgress = Math.min(100, Math.round(((newPoints - 750) / 400) * 100));
-      level = 5;
+      newStage = 'blooming';
+      stageProgress = Math.min(100, Math.round(((newPoints - 450) / 300) * 100));
+      level = 4;
     }
 
     const maxStreak = Math.max(...newHabits.map((h) => h.streak), 0);

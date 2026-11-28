@@ -9,12 +9,12 @@ import {
   FriendshipWaterRecord,
 } from '../types';
 
-import imgSprout from '../assets/images/plant_sprout_1794044851586.jpg';
+import imgLotus from '../assets/images/plant_lotus.jpg';
 import imgSunflower from '../assets/images/plant_sunflower_1794044864332.jpg';
-import imgCherry from '../assets/images/plant_cherry_1794044882054.jpg';
-import imgBodhi from '../assets/images/plant_bodhi_1794044894555.jpg';
+import imgLily from '../assets/images/plant_lily.jpg';
+import imgGoldenLotus from '../assets/images/plant_golden_lotus.jpg';
 
-export { imgSprout, imgSunflower, imgCherry, imgBodhi };
+export { imgLotus, imgSunflower, imgLily, imgGoldenLotus };
 
 // Helper to get formatted dates relative to today
 export const getRelativeDate = (offsetDays: number): string => {
@@ -240,11 +240,11 @@ export const QUEST_POOL: DailyQuest[] = [
 
 export const INITIAL_PLANT_SPECIES: PlantSpecies[] = [
   {
-    id: 'sprout-plant',
-    name: '翠意萌芽草',
-    subtitle: '初發之心 · 柔韌常伴',
-    description: '破土而出的兩瓣嫩葉，象徵生命最初對光的渴望。每堅持一天的習慣，都是深植於大地的根基。',
-    imagePath: imgSprout,
+    id: 'lotus-plant',
+    name: '清淨妙音白蓮花',
+    subtitle: '初發善心 · 皎潔無染',
+    description: '亭亭玉立於清泉之上，象徵初發的三好善念出離紛擾，皎潔無瑕。自律堅持每一天，心靈如蓮常淨。',
+    imagePath: imgLotus,
     requiredStreak: 0,
     requiredPoints: 0,
     isUnlocked: true,
@@ -252,7 +252,7 @@ export const INITIAL_PLANT_SPECIES: PlantSpecies[] = [
   },
   {
     id: 'sunflower-plant',
-    name: '暖陽向日葵',
+    name: '向光而行暖陽花',
     subtitle: '向光而行 · 善行豐盛',
     description: '金黃燦爛的花盤始終向著光熱。象徵積極、給人歡喜與明朗的心境，在日日常規中綻放溫暖。',
     imagePath: imgSunflower,
@@ -262,22 +262,22 @@ export const INITIAL_PLANT_SPECIES: PlantSpecies[] = [
     unlockedAt: getRelativeDate(-7),
   },
   {
-    id: 'cherry-plant',
-    name: '靜心櫻花樹',
-    subtitle: '清雅專注 · 隨順時節',
-    description: '落英繽紛而不亂於心，代表專注當下的寧靜與給人希望的柔韌之美。需持續一週的穩定實踐。',
-    imagePath: imgCherry,
+    id: 'lily-plant',
+    name: '高雅祥和清芬百合',
+    subtitle: '清芬致遠 · 給人信心',
+    description: '潔白優雅的花瓣散發怡人幽香，象徵柔和好話與真摯肯定，如甘霖滌蕩人心，帶來安詳與純淨希望。',
+    imagePath: imgLily,
     requiredStreak: 7,
     requiredPoints: 280,
     isUnlocked: true,
     unlockedAt: getRelativeDate(-2),
   },
   {
-    id: 'bodhi-plant',
-    name: '智慧菩提樹',
-    subtitle: '圓融覺照 · 慈悲守護',
-    description: '枝葉繁茂的大樹庇蔭行者，心若虛空，圓融無礙。匯聚「三好四給」的長久熏習方能圓滿綻放。',
-    imagePath: imgBodhi,
+    id: 'golden-lotus-plant',
+    name: '慈悲圓滿金色福蓮',
+    subtitle: '普照十方 · 利他圓滿',
+    description: '光華內斂的金蓮盛開，象徵「三好四給」修持圓滿昇華。具備圓融慈悲之德，能將善念化為無量福田庇蔭人間。',
+    imagePath: imgGoldenLotus,
     requiredStreak: 14,
     requiredPoints: 600,
     isUnlocked: false,
@@ -304,7 +304,7 @@ export const INITIAL_QUEST_SUBMISSIONS: QuestSubmission[] = [
     date: getRelativeDate(-2),
     title: '體貼行路：主動為後方與身邊人提供便利',
     philosophy: '給人方便',
-    photoUrl: imgSprout,
+    photoUrl: imgLotus,
     photoCaption: '為推嬰兒車的鄰居主動開門與留步引導',
     answer: '對方雙手提著採買袋還要顧推車，看到我留步幫忙拉門時深深鬆了一口氣。小舉動能避免他人的窘迫。',
     story: '在社區大門口，看見鄰居推著嬰兒車行動吃力，我放下腳步站在門邊替他穩穩推住重門直到順利進入。給人方便也是給自己心靈的開闊。',
@@ -317,7 +317,7 @@ export const INITIAL_QUEST_SUBMISSIONS: QuestSubmission[] = [
     date: getRelativeDate(-3),
     title: '無聲的善意：整理公共角落',
     philosophy: '做好事',
-    photoUrl: imgCherry,
+    photoUrl: imgLily,
     photoCaption: '散步時隨手將被風吹倒的共享單車扶正並清理長椅上的落葉',
     answer: '當長椅恢復乾淨，看見隨後有一位年長者安詳坐下休息，那一刻感受到善念流動的奇妙連結。',
     story: '微小的動作不費吹灰之力，但能讓公共空間多一份舒適與尊嚴。做好事無需宏大，日日可為。',
@@ -328,30 +328,30 @@ export const INITIAL_QUEST_SUBMISSIONS: QuestSubmission[] = [
 
 export const INITIAL_USER_PROFILE: UserProfile = {
   name: '善念行者',
-  title: '初級樹境耕耘者',
+  title: '初級善花耕耘者',
   bio: '以習慣沉澱心靈，以三好四給潤澤人間。日日耕耘，靜待花開。',
-  avatarSeed: 'sage-nature',
+  avatarSeed: 'plant-lotus',
   joinedDate: getRelativeDate(-30),
   theme: 'light',
   friendCode: 'GP-7K9M2X',
 };
 
 export const INITIAL_PLANT_STATE: UserPlantState = {
-  currentSpeciesId: 'sprout-plant',
-  growthPoints: 460,
-  currentStage: 'blooming',
-  stageProgress: 72,
+  currentSpeciesId: 'lotus-plant',
+  growthPoints: 160,
+  currentStage: 'sprout',
+  stageProgress: 40,
   wateredToday: false,
   sunlightToday: false,
-  level: 4,
+  level: 2,
 };
 
 export const INITIAL_ALTRUISM_DEDICATIONS: AltruismDedication[] = [
   {
     id: 'altruism-1',
     speciesId: 'sunflower-plant',
-    speciesName: '暖陽向日葵',
-    treeCustomName: '向陽溫暖樹',
+    speciesName: '向光而行暖陽花',
+    treeCustomName: '向陽溫暖花',
     message: '願這份向光而行的堅定力量，送給圖書館裡每一位苦讀迎戰未來的青年。',
     beneficiaryCause: '校園正向心靈角落倡議',
     date: getRelativeDate(-5),
@@ -359,9 +359,9 @@ export const INITIAL_ALTRUISM_DEDICATIONS: AltruismDedication[] = [
   },
   {
     id: 'altruism-2',
-    speciesId: 'cherry-plant',
-    speciesName: '靜心櫻花樹',
-    treeCustomName: '隨風菩提櫻',
+    speciesId: 'lily-plant',
+    speciesName: '高雅祥和清芬百合',
+    treeCustomName: '清芬安心百合',
     message: '願溫柔與專注能撫平偏鄉課輔學童的焦慮，為他們帶來希望之花。',
     beneficiaryCause: '偏鄉綠化與心靈伴讀計畫',
     date: getRelativeDate(-1),
