@@ -72,7 +72,7 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'mindful_tree_app_state_v2';
+const LOCAL_STORAGE_KEY = 'mindful_flower_app_state_v3';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const todayDate = getRelativeDate(0);
@@ -110,7 +110,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [plantSpecies, setPlantSpecies] = useState<PlantSpecies[]>(() => {
     try {
       const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_species`);
-      return saved ? JSON.parse(saved) : INITIAL_PLANT_SPECIES;
+      if (saved) {
+        const parsed: PlantSpecies[] = JSON.parse(saved);
+        // 如果舊快取包含已廢棄的草木 id，自動捨棄舊快取採用新花朵清單
+        if (parsed.some((p) => p.id === 'sprout-plant' || p.id === 'cherry-plant' || p.id === 'bodhi-plant')) {
+          return INITIAL_PLANT_SPECIES;
+        }
+        return parsed;
+      }
+      return INITIAL_PLANT_SPECIES;
     } catch {
       return INITIAL_PLANT_SPECIES;
     }
@@ -121,10 +129,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_plant_state`);
       if (saved) {
         const parsed = JSON.parse(saved);
+        const speciesId =
+          parsed.currentSpeciesId === 'sprout-plant' ||
+          parsed.currentSpeciesId === 'cherry-plant' ||
+          parsed.currentSpeciesId === 'bodhi-plant'
+            ? 'lotus-plant'
+            : parsed.currentSpeciesId || 'lotus-plant';
+
         return {
           ...INITIAL_PLANT_STATE,
           ...parsed,
-          currentStage: parsed.currentStage || 'sprout',
+          currentSpeciesId: speciesId,
+          currentStage: parsed.currentStage === 'tree' ? 'blooming' : parsed.currentStage || 'sprout',
         };
       }
       return INITIAL_PLANT_STATE;
