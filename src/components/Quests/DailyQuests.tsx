@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { DailyQuest, QuestPhilosophy, QuestSubmission } from '../../types';
+import { imgSunflower, imgLotus, imgLily, imgGoldenLotus } from '../../data/initialData';
 import {
   Compass,
   Upload,
@@ -67,10 +68,10 @@ export const DailyQuests: React.FC = () => {
 
   // Quick preset photos for quick demonstration if user has no photo
   const samplePhotos = [
-    { label: '向日花園', url: '/src/assets/images/plant_sunflower_1794044864332.jpg' },
-    { label: '新萌初芽', url: '/src/assets/images/plant_sprout_1794044851586.jpg' },
-    { label: '櫻樹靜謐', url: '/src/assets/images/plant_cherry_1794044882054.jpg' },
-    { label: '菩提樹影', url: '/src/assets/images/plant_bodhi_1794044894555.jpg' },
+    { label: '暖陽向日', url: imgSunflower },
+    { label: '清淨妙蓮', url: imgLotus },
+    { label: '清芬百合', url: imgLily },
+    { label: '金色福蓮', url: imgGoldenLotus },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -455,10 +456,18 @@ export const DailyQuests: React.FC = () => {
                       <div className="sm:col-span-3">
                         <div className="rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 aspect-video sm:aspect-square bg-stone-100 dark:bg-stone-950">
                           <img
-                            src={sub.photoUrl}
+                            src={
+                              sub.photoUrl && (sub.photoUrl.includes('assets/plant_') || sub.photoUrl.includes('/src/assets/'))
+                                ? imgLotus
+                                : sub.photoUrl
+                            }
                             alt={sub.photoCaption || '實踐照片'}
                             className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
+                            onError={(e) => {
+                              // Fallback if image fails to load
+                              (e.target as HTMLImageElement).src = imgLotus;
+                            }}
                           />
                         </div>
                         {sub.photoCaption && (

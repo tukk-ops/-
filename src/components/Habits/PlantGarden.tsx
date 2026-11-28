@@ -186,6 +186,9 @@ export const PlantGarden: React.FC = () => {
                 alt={activeSpecies.name}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = imgLotus;
+                }}
               />
               <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
                 <div className="flex items-center justify-between">
@@ -379,6 +382,9 @@ export const PlantGarden: React.FC = () => {
                         sp.isUnlocked ? '' : 'grayscale contrast-125 opacity-40'
                       }`}
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = imgLotus;
+                      }}
                     />
                     {!sp.isUnlocked && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center p-3 bg-stone-950/40 text-white text-center">

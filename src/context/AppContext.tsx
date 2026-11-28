@@ -72,7 +72,7 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'mindful_flower_app_state_v3';
+const LOCAL_STORAGE_KEY = 'mindful_flower_app_v4';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const todayDate = getRelativeDate(0);
@@ -101,7 +101,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [questSubmissions, setQuestSubmissions] = useState<QuestSubmission[]>(() => {
     try {
       const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_submissions`);
-      return saved ? JSON.parse(saved) : INITIAL_QUEST_SUBMISSIONS;
+      if (saved) {
+        const parsed: QuestSubmission[] = JSON.parse(saved);
+        // 清洗舊快取中的 404 / 廢棄圖片路徑
+        return parsed.map((sub) => {
+          if (
+            sub.photoUrl &&
+            (sub.photoUrl.includes('assets/plant_') ||
+              sub.photoUrl.includes('/src/assets/') ||
+              sub.photoUrl.includes('17940448'))
+          ) {
+            return {
+              ...sub,
+              photoUrl: INITIAL_PLANT_SPECIES[0].imagePath,
+            };
+          }
+          return sub;
+        });
+      }
+      return INITIAL_QUEST_SUBMISSIONS;
     } catch {
       return INITIAL_QUEST_SUBMISSIONS;
     }
